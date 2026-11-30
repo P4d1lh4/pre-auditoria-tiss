@@ -17,6 +17,7 @@ ERROS_ESPERADOS = {
     "data_invalida.xml": 1,
     "estrutura_e_valor.xml": 2,
     "obrigatorio_faltando_e_valor.xml": 2,
+    "spsadt_valido.xml": 0,
     "tabela_invalida.xml": 1,
     "valido.xml": 0,
     "valor_com_3_casas.xml": 1,

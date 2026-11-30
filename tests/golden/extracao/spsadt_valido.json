@@ -1,0 +1,189 @@
+{
+  "numero_lote": {
+    "valor": "2",
+    "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:numeroLote"
+  },
+  "guias_consulta": [],
+  "guias_sp_sadt": [
+    {
+      "registro_ans": {
+        "valor": "999999",
+        "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:cabecalhoGuia/ans:registroANS"
+      },
+      "numero_guia_prestador": {
+        "valor": "S0001",
+        "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:cabecalhoGuia/ans:numeroGuiaPrestador"
+      },
+      "numero_carteira": {
+        "valor": "0000000000000002",
+        "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:dadosBeneficiario/ans:numeroCarteira"
+      },
+      "data_solicitacao": {
+        "valor": "2026-11-02",
+        "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:dadosSolicitacao/ans:dataSolicitacao"
+      },
+      "profissional_solicitante": {
+        "conselho": {
+          "valor": "06",
+          "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:dadosSolicitante/ans:profissionalSolicitante/ans:conselhoProfissional"
+        },
+        "numero_conselho": {
+          "valor": "99999",
+          "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:dadosSolicitante/ans:profissionalSolicitante/ans:numeroConselhoProfissional"
+        },
+        "uf": {
+          "valor": "26",
+          "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:dadosSolicitante/ans:profissionalSolicitante/ans:UF"
+        },
+        "cbo": {
+          "valor": "225125",
+          "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:dadosSolicitante/ans:profissionalSolicitante/ans:CBOS"
+        }
+      },
+      "itens": [
+        {
+          "tabela": {
+            "valor": "22",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[1]/ans:procedimento/ans:codigoTabela"
+          },
+          "codigo": {
+            "valor": "40304361",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[1]/ans:procedimento/ans:codigoProcedimento"
+          },
+          "quantidade": {
+            "valor": 1,
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[1]/ans:quantidadeExecutada"
+          },
+          "valor_unitario": {
+            "valor": "12.00",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[1]/ans:valorUnitario"
+          },
+          "valor_total": {
+            "valor": "12.00",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[1]/ans:valorTotal"
+          },
+          "data_execucao": {
+            "valor": "2026-11-03",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[1]/ans:dataExecucao"
+          },
+          "profissionais_executantes": [
+            {
+              "conselho": {
+                "valor": "06",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[1]/ans:equipeSadt/ans:conselho"
+              },
+              "numero_conselho": {
+                "valor": "88888",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[1]/ans:equipeSadt/ans:numeroConselhoProfissional"
+              },
+              "uf": {
+                "valor": "26",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[1]/ans:equipeSadt/ans:UF"
+              },
+              "cbo": {
+                "valor": "225125",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[1]/ans:equipeSadt/ans:CBOS"
+              }
+            }
+          ]
+        },
+        {
+          "tabela": {
+            "valor": "22",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[2]/ans:procedimento/ans:codigoTabela"
+          },
+          "codigo": {
+            "valor": "40302040",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[2]/ans:procedimento/ans:codigoProcedimento"
+          },
+          "quantidade": {
+            "valor": 1,
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[2]/ans:quantidadeExecutada"
+          },
+          "valor_unitario": {
+            "valor": "5.50",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[2]/ans:valorUnitario"
+          },
+          "valor_total": {
+            "valor": "5.50",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[2]/ans:valorTotal"
+          },
+          "data_execucao": {
+            "valor": "2026-11-03",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[2]/ans:dataExecucao"
+          },
+          "profissionais_executantes": [
+            {
+              "conselho": {
+                "valor": "06",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[2]/ans:equipeSadt/ans:conselho"
+              },
+              "numero_conselho": {
+                "valor": "88888",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[2]/ans:equipeSadt/ans:numeroConselhoProfissional"
+              },
+              "uf": {
+                "valor": "26",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[2]/ans:equipeSadt/ans:UF"
+              },
+              "cbo": {
+                "valor": "225125",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[2]/ans:equipeSadt/ans:CBOS"
+              }
+            }
+          ]
+        },
+        {
+          "tabela": {
+            "valor": "22",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[3]/ans:procedimento/ans:codigoTabela"
+          },
+          "codigo": {
+            "valor": "40301630",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[3]/ans:procedimento/ans:codigoProcedimento"
+          },
+          "quantidade": {
+            "valor": 2,
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[3]/ans:quantidadeExecutada"
+          },
+          "valor_unitario": {
+            "valor": "6.25",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[3]/ans:valorUnitario"
+          },
+          "valor_total": {
+            "valor": "12.50",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[3]/ans:valorTotal"
+          },
+          "data_execucao": {
+            "valor": "2026-11-04",
+            "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[3]/ans:dataExecucao"
+          },
+          "profissionais_executantes": [
+            {
+              "conselho": {
+                "valor": "06",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[3]/ans:equipeSadt/ans:conselho"
+              },
+              "numero_conselho": {
+                "valor": "88888",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[3]/ans:equipeSadt/ans:numeroConselhoProfissional"
+              },
+              "uf": {
+                "valor": "26",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[3]/ans:equipeSadt/ans:UF"
+              },
+              "cbo": {
+                "valor": "225125",
+                "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:procedimentosExecutados/ans:procedimentoExecutado[3]/ans:equipeSadt/ans:CBOS"
+              }
+            }
+          ]
+        }
+      ],
+      "valor_total": {
+        "valor": "30.00",
+        "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT/ans:valorTotal/ans:valorTotalGeral"
+      }
+    }
+  ]
+}
