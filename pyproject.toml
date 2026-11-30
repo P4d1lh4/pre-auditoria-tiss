@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pre-auditoria-tiss"
+version = "0.1.0"
+description = "Pré-auditoria de lotes TISS 4.03.00 contra o XSD da ANS e a tabela TUSS."
+requires-python = ">=3.13"
+dependencies = [
+    "duckdb==2.0.1",
+    "lxml==6.2.1",
+    "openpyxl==3.1.5",
+    "pydantic==2.14.4",
+    "xmlschema==4.3.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+# spike/ é registro histórico da investigação; não é reescrito.
+extend-exclude = ["spike"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# Gerador da planilha do plano, versionado como foi escrito (textos longos em tuplas).
+"scripts/montar_plano.py" = ["ISC004"]

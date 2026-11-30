@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+build/
+
+# Fontes da ANS que não vão para o Git (ver fontes-ans/FONTES.md)
+fontes-ans/manuais/*.pdf
+fontes-ans/brutos/
