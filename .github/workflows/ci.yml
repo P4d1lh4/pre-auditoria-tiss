@@ -21,3 +21,11 @@ jobs:
         run: python -m ruff check src tests scripts
       - name: Pytest
         run: python -m pytest -q
+      - name: Validar XML de exemplo no XSD
+        run: >-
+          python scripts/validar_exemplos.py
+          tests/fixtures/valido.xml
+          tests/fixtures/spsadt_valido.xml
+          tests/golden/relatorio/limpo.xml
+      - name: Medir detecção nos lotes sintéticos
+        run: python scripts/medir_deteccao.py --saida "${{ runner.temp }}/lotes-sinteticos"
