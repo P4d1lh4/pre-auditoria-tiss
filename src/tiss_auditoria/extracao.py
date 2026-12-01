@@ -4,7 +4,7 @@ Como a árvore já passou pelo XSD, elemento obrigatório ausente é erro de pro
 `ValueError`. O caminho de cada campo é `arvore.getpath(elemento)` (ver `modelo.Campo`).
 """
 from collections.abc import Callable
-from datetime import date
+from datetime import date, time
 from decimal import Decimal
 
 from lxml import etree
@@ -14,6 +14,14 @@ from tiss_auditoria.modelo import Campo, GuiaConsulta, GuiaSPSADT, Item, Lote, P
 
 NAMESPACES = {"ans": NS}
 LOTE = "ans:prestadorParaOperadora/ans:loteGuias"
+# Totais do bloco valorTotal da SP/SADT, além de valorProcedimentos e valorTotalGeral.
+OUTRAS_PARCELAS_SP_SADT = (
+    "ans:valorTaxasAlugueis",
+    "ans:valorMateriais",
+    "ans:valorMedicamentos",
+    "ans:valorOPME",
+    "ans:valorGasesMedicinais",
+)
 
 
 class _Leitor:
@@ -76,8 +84,11 @@ def _guia_consulta(leitor: _Leitor, guia: etree._Element) -> GuiaConsulta:
         codigo=leitor.campo(procedimento, "ans:codigoProcedimento"),
         quantidade=None,
         valor_unitario=None,
+        fator_reducao_acrescimo=None,
         valor_total=valor,
         data_execucao=None,
+        hora_inicial=None,
+        hora_final=None,
         profissionais_executantes=(),
     )
     return GuiaConsulta(
@@ -101,8 +112,11 @@ def _item_sp_sadt(leitor: _Leitor, el: etree._Element) -> Item:
         codigo=leitor.campo(el, "ans:procedimento/ans:codigoProcedimento"),
         quantidade=leitor.campo(el, "ans:quantidadeExecutada", int),
         valor_unitario=leitor.campo(el, "ans:valorUnitario", Decimal),
+        fator_reducao_acrescimo=leitor.campo(el, "ans:reducaoAcrescimo", Decimal),
         valor_total=leitor.campo(el, "ans:valorTotal", Decimal),
         data_execucao=leitor.campo(el, "ans:dataExecucao", date.fromisoformat),
+        hora_inicial=leitor.opcional(el, "ans:horaInicial", time.fromisoformat),
+        hora_final=leitor.opcional(el, "ans:horaFinal", time.fromisoformat),
         profissionais_executantes=tuple(
             _profissional(leitor, equipe, "ans:conselho")
             for equipe in leitor.elementos(el, "ans:equipeSadt")
@@ -112,6 +126,7 @@ def _item_sp_sadt(leitor: _Leitor, el: etree._Element) -> Item:
 
 def _guia_sp_sadt(leitor: _Leitor, guia: etree._Element) -> GuiaSPSADT:
     solicitante = "ans:dadosSolicitante/ans:profissionalSolicitante"
+    total = leitor.elemento(guia, "ans:valorTotal")
     return GuiaSPSADT(
         registro_ans=leitor.campo(guia, "ans:cabecalhoGuia/ans:registroANS"),
         numero_guia_prestador=leitor.campo(guia, "ans:cabecalhoGuia/ans:numeroGuiaPrestador"),
@@ -119,12 +134,21 @@ def _guia_sp_sadt(leitor: _Leitor, guia: etree._Element) -> GuiaSPSADT:
         data_solicitacao=leitor.opcional(
             guia, "ans:dadosSolicitacao/ans:dataSolicitacao", date.fromisoformat
         ),
+        carater_atendimento=leitor.campo(guia, "ans:dadosSolicitacao/ans:caraterAtendimento"),
         profissional_solicitante=_profissional(
             leitor, leitor.elemento(guia, solicitante), "ans:conselhoProfissional"
         ),
+        tipo_atendimento=leitor.campo(guia, "ans:dadosAtendimento/ans:tipoAtendimento"),
+        tipo_consulta=leitor.opcional(guia, "ans:dadosAtendimento/ans:tipoConsulta"),
         itens=tuple(
             _item_sp_sadt(leitor, el)
             for el in leitor.elementos(guia, "ans:procedimentosExecutados/ans:procedimentoExecutado")
         ),
-        valor_total=leitor.campo(guia, "ans:valorTotal/ans:valorTotalGeral", Decimal),
+        valor_procedimentos=leitor.opcional(total, "ans:valorProcedimentos", Decimal),
+        valor_outras_parcelas=tuple(
+            parcela
+            for xpath in OUTRAS_PARCELAS_SP_SADT
+            if (parcela := leitor.opcional(total, xpath, Decimal)) is not None
+        ),
+        valor_total=leitor.campo(total, "ans:valorTotalGeral", Decimal),
     )

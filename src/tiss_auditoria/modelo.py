@@ -4,7 +4,7 @@ Todo campo lido do XML é um `Campo`: o valor já convertido (Decimal para dinhe
 datas) e o caminho XML de origem, para o relatório apontar onde está o problema.
 Os modelos são imutáveis (frozen) e as coleções são tuplas.
 """
-from datetime import date
+from datetime import date, time
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict
@@ -38,15 +38,18 @@ class Item(Imutavel):
     """Procedimento da guia.
 
     Na consulta, o XML só traz um valor (`valorProcedimento`), que vira `valor_total`;
-    quantidade, valor unitário e data de execução ficam vazios.
+    quantidade, valor unitário, fator de redução/acréscimo, data e horas de execução ficam vazios.
     """
 
     tabela: Campo[str]
     codigo: Campo[str]
     quantidade: Campo[int] | None
     valor_unitario: Campo[Decimal] | None
+    fator_reducao_acrescimo: Campo[Decimal] | None
     valor_total: Campo[Decimal]
     data_execucao: Campo[date] | None
+    hora_inicial: Campo[time] | None
+    hora_final: Campo[time] | None
     profissionais_executantes: tuple[Profissional, ...]
 
 
@@ -63,14 +66,24 @@ class GuiaConsulta(Imutavel):
 
 
 class GuiaSPSADT(Imutavel):
-    """Guia SP/SADT. O executante de cada procedimento fica em `Item` (equipeSadt)."""
+    """Guia SP/SADT. O executante de cada procedimento fica em `Item` (equipeSadt).
+
+    `valor_total` é o `valorTotalGeral`; `valor_procedimentos` é o total dos procedimentos
+    (`valorProcedimentos`), e `valor_outras_parcelas` traz os demais totais informados no bloco
+    `valorTotal` (taxas e aluguéis, materiais, medicamentos, OPME, gases medicinais).
+    """
 
     registro_ans: Campo[str]
     numero_guia_prestador: Campo[str]
     numero_carteira: Campo[str]
     data_solicitacao: Campo[date] | None
+    carater_atendimento: Campo[str]
     profissional_solicitante: Profissional
+    tipo_atendimento: Campo[str]
+    tipo_consulta: Campo[str] | None
     itens: tuple[Item, ...]
+    valor_procedimentos: Campo[Decimal] | None
+    valor_outras_parcelas: tuple[Campo[Decimal], ...]
     valor_total: Campo[Decimal]
 
 

@@ -51,11 +51,14 @@
           },
           "quantidade": null,
           "valor_unitario": null,
+          "fator_reducao_acrescimo": null,
           "valor_total": {
             "valor": "150.00",
             "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaConsulta/ans:dadosAtendimento/ans:procedimento/ans:valorProcedimento"
           },
           "data_execucao": null,
+          "hora_inicial": null,
+          "hora_final": null,
           "profissionais_executantes": []
         }
       ],
