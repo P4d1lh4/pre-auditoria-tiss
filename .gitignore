@@ -10,3 +10,6 @@ build/
 # Fontes da ANS que não vão para o Git (ver fontes-ans/FONTES.md)
 fontes-ans/manuais/*.pdf
 fontes-ans/brutos/
+
+# Lotes sintéticos gerados (scripts/gerar_lotes.py)
+saida/

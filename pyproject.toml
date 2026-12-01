@@ -36,6 +36,8 @@ extend-exclude = ["spike"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Scripts geradores (gerar_lotes, medir_deteccao, montagem_tiss) importáveis nos testes.
+pythonpath = ["scripts"]
 
 [tool.ruff.lint.per-file-ignores]
 # Gerador da planilha do plano, versionado como foi escrito (textos longos em tuplas).
