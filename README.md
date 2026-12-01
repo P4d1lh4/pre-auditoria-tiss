@@ -140,12 +140,12 @@ Comando: `.venv/Scripts/python scripts/desempenho.py`.
 
 O XSD aceita no máximo 100 guias de cada tipo por lote (`grep -n 'maxOccurs="100"' fontes-ans/xsd-4.03.00/tissGuiasV4_03_00.xsd`). Por isso as 1.000 guias são 10 lotes de 100: 5 de consulta e 5 de SP/SADT, gerados pelo mesmo gerador sintético. O pipeline roda em processo. A carga da TUSS e a do esquema XSD são feitas uma vez e medidas à parte.
 
-| Medida | Resultado (4 execuções em 2026-12-01) |
+| Medida | Faixa observada em 11 execuções em 2026-12-01 |
 |---|---|
-| Lotes e guias | 10 lotes, 1000 guias |
-| Tempo total do pipeline | 10,74 s a 12,81 s |
-| Tempo por guia | 10,74 ms a 12,81 ms |
-| Carga da TUSS em DuckDB (uma vez, fora do total) | 5,09 s a 9,69 s |
-| Carga do esquema XSD (uma vez, fora do total) | 0,69 s a 1,05 s |
+| Lotes e guias | 10 lotes, 1000 guias (igual em todas) |
+| Tempo total do pipeline | 7,45 s a 15,65 s |
+| Tempo por guia | 7,45 ms a 15,65 ms |
+| Carga da TUSS em DuckDB (uma vez, fora do total) | 3,67 s a 15,58 s |
+| Carga do esquema XSD (uma vez, fora do total) | 0,63 s a 2,07 s |
 
-Máquina: Windows 11, Python 3.13.7. O tempo muda com a máquina e entre execuções; o número de lotes e de guias, não.
+Máquina: Windows 11, Python 3.13.7. A carga da máquina muda o tempo, e outra execução pode cair fora dessa faixa. O que é estável é a ordem de grandeza, cerca de 10 ms por guia, e o número de lotes e de guias.
