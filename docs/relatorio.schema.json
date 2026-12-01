@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pre-auditoria-tiss.local/relatorio.schema.json",
+  "title": "Relatório da CLI tiss-auditar",
+  "description": "Relatório JSON da pré-auditoria de um lote TISS. Versão 1 do formato; decisões no ADR 0005. As chaves aparecem sempre, na ordem abaixo; ausência de valor é null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formato",
+    "versao_formato",
+    "versao_tiss",
+    "competencia_tuss",
+    "arquivo",
+    "situacao",
+    "resumo",
+    "lote",
+    "guias"
+  ],
+  "properties": {
+    "formato": {"const": "tiss-auditar/relatorio"},
+    "versao_formato": {"const": 1},
+    "versao_tiss": {
+      "description": "Versão do padrão TISS (XSD) usada na validação.",
+      "type": "string",
+      "pattern": "^[0-9]{1,2}\\.[0-9]{2}\\.[0-9]{2}$"
+    },
+    "competencia_tuss": {
+      "description": "Competência AAAAMM da TUSS usada nas regras de terminologia.",
+      "type": "string",
+      "pattern": "^[0-9]{6}$"
+    },
+    "arquivo": {
+      "description": "Nome do arquivo do lote, sem diretório.",
+      "type": "string"
+    },
+    "situacao": {
+      "description": "sem-erros: só avisos ou nada (saída 0); com-erros: ao menos um erro (saída 1); falha-leitura: XML malformado (saída 2).",
+      "enum": ["sem-erros", "com-erros", "falha-leitura"]
+    },
+    "resumo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["erros", "avisos", "guias"],
+      "properties": {
+        "erros": {
+          "description": "Erros estruturais mais achados com severidade erro (lote e guias).",
+          "type": "integer",
+          "minimum": 0
+        },
+        "avisos": {"type": "integer", "minimum": 0},
+        "guias": {"type": "integer", "minimum": 0}
+      }
+    },
+    "lote": {"$ref": "#/$defs/lote"},
+    "guias": {
+      "description": "Guias de consulta e SP/SADT na ordem do documento. Vazia quando as regras não rodaram.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/guia"}
+    }
+  },
+  "$defs": {
+    "lote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "numero_lote",
+        "hash_epilogo",
+        "regras_avaliadas",
+        "erros_estruturais",
+        "achados"
+      ],
+      "properties": {
+        "numero_lote": {
+          "description": "Número do lote; null quando o lote não passou no XSD.",
+          "type": ["string", "null"]
+        },
+        "hash_epilogo": {
+          "description": "Conferência do hash MD5 do epílogo. confere-utf-8 gera aviso; nao-confere gera erro; nao-conferido quando o XML não pôde ser lido.",
+          "enum": ["confere-iso-8859-1", "confere-utf-8", "nao-confere", "nao-conferido"]
+        },
+        "regras_avaliadas": {
+          "description": "false quando o XSD falhou: as regras não rodaram.",
+          "type": "boolean"
+        },
+        "erros_estruturais": {
+          "description": "Erros de leitura ou de esquema, na ordem do validador.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/erro_estrutural"}
+        },
+        "achados": {
+          "description": "Achados do lote: hash do epílogo e regras de lote (ex.: guia repetida).",
+          "type": "array",
+          "items": {"$ref": "#/$defs/achado"}
+        }
+      }
+    },
+    "guia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numero_guia_prestador", "tipo", "caminho", "achados"],
+      "properties": {
+        "numero_guia_prestador": {"type": "string"},
+        "tipo": {"enum": ["consulta", "sp-sadt"]},
+        "caminho": {
+          "description": "Caminho XML da guia no lote (desfaz a ambiguidade de números repetidos).",
+          "type": "string"
+        },
+        "achados": {"type": "array", "items": {"$ref": "#/$defs/achado"}}
+      }
+    },
+    "achado": {
+      "description": "Ordem: linha (sem linha por último), campo, regra, motivo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regra",
+        "severidade",
+        "campo",
+        "linha",
+        "motivo",
+        "correcao",
+        "codigo_glosa_tuss_38",
+        "fonte"
+      ],
+      "properties": {
+        "regra": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+        "severidade": {"enum": ["erro", "aviso"]},
+        "campo": {"description": "Caminho XML do campo.", "type": "string"},
+        "linha": {
+          "description": "Linha do campo no arquivo; null quando o campo não existe no XML.",
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "motivo": {"type": "string"},
+        "correcao": {"description": "Correção sugerida.", "type": "string"},
+        "codigo_glosa_tuss_38": {
+          "description": "Código da tabela TUSS 38 (motivos de glosa), quando existe um que corresponde.",
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}$"
+        },
+        "fonte": {"description": "Documento público que embasa o achado.", "type": "string"}
+      }
+    },
+    "erro_estrutural": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tipo",
+        "linha",
+        "caminho",
+        "motivo",
+        "detalhe_tecnico",
+        "codigo_glosa_tuss_38"
+      ],
+      "properties": {
+        "tipo": {"enum": ["leitura", "esquema"]},
+        "linha": {"type": ["integer", "null"], "minimum": 1},
+        "caminho": {"description": "Caminho XML; vazio em erro de leitura.", "type": "string"},
+        "motivo": {"type": "string"},
+        "detalhe_tecnico": {
+          "description": "Mensagem original do lxml ou do xmlschema.",
+          "type": "string"
+        },
+        "codigo_glosa_tuss_38": {"const": "5002"}
+      }
+    }
+  }
+}

@@ -17,9 +17,13 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "jsonschema==4.26.0",
     "pytest",
     "ruff",
 ]
+
+[project.scripts]
+tiss-auditar = "tiss_auditoria.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

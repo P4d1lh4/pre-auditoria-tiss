@@ -1,2 +1,5 @@
 # O CSV do histórico da TUSS é comparado byte a byte com a saída do script (ADR 0002).
 fontes-ans/tuss-historico/*.csv -text
+
+# Lotes e relatórios esperados do relatório (H7) são comparados byte a byte (ADR 0005).
+tests/golden/relatorio/* -text

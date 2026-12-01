@@ -1,0 +1,39 @@
+{
+  "formato": "tiss-auditar/relatorio",
+  "versao_formato": 1,
+  "versao_tiss": "4.03.00",
+  "competencia_tuss": "202609",
+  "arquivo": "aviso_hash_utf8.xml",
+  "situacao": "sem-erros",
+  "resumo": {
+    "erros": 0,
+    "avisos": 1,
+    "guias": 1
+  },
+  "lote": {
+    "numero_lote": "2",
+    "hash_epilogo": "confere-utf-8",
+    "regras_avaliadas": true,
+    "erros_estruturais": [],
+    "achados": [
+      {
+        "regra": "hash-epilogo-utf-8",
+        "severidade": "aviso",
+        "campo": "/ans:mensagemTISS/ans:epilogo/ans:hash",
+        "linha": 24,
+        "motivo": "O hash do epílogo só confere com o MD5 calculado sobre o conteúdo em UTF-8; o padrão manda calcular em ISO-8859-1.",
+        "correcao": "Calcule o hash MD5 sobre o conteúdo das tags codificado em ISO-8859-1.",
+        "codigo_glosa_tuss_38": null,
+        "fonte": "Padrão TISS, Componente Organizacional 202609, item 148"
+      }
+    ]
+  },
+  "guias": [
+    {
+      "numero_guia_prestador": "S0001",
+      "tipo": "sp-sadt",
+      "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaSP-SADT",
+      "achados": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "formato": "tiss-auditar/relatorio",
+  "versao_formato": 1,
+  "versao_tiss": "4.03.00",
+  "competencia_tuss": "202609",
+  "arquivo": "erro_xsd.xml",
+  "situacao": "com-erros",
+  "resumo": {
+    "erros": 1,
+    "avisos": 0,
+    "guias": 0
+  },
+  "lote": {
+    "numero_lote": null,
+    "hash_epilogo": "confere-iso-8859-1",
+    "regras_avaliadas": false,
+    "erros_estruturais": [
+      {
+        "tipo": "esquema",
+        "linha": 15,
+        "caminho": "/ans:mensagemTISS/ans:prestadorParaOperadora/ans:loteGuias/ans:guiasTISS/ans:guiaConsulta/ans:dadosAtendimento/ans:dataAtendimento",
+        "motivo": "A data '2026-02-30' é inválida.",
+        "detalhe_tecnico": "day is out of range for month",
+        "codigo_glosa_tuss_38": "5002"
+      }
+    ],
+    "achados": []
+  },
+  "guias": []
+}
