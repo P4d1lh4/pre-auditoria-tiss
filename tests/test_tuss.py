@@ -11,17 +11,14 @@ RAIZ = Path(__file__).resolve().parents[1]
 ZIP_AUXILIARES = RAIZ / "fontes-ans" / "brutos" / "Padrao_TISS_arquivos_auxiliares_202609.zip"
 
 
-@pytest.fixture(scope="module")
-def foto():
-    return tuss.ler_foto()
+@pytest.fixture
+def foto(foto_tuss):
+    return foto_tuss
 
 
-@pytest.fixture(scope="module")
-def con(foto):
-    conexao = duckdb.connect()
-    tuss.carregar(conexao, foto)
-    yield conexao
-    conexao.close()
+@pytest.fixture
+def con(con_tuss):
+    return con_tuss
 
 
 def test_carregar_duas_vezes_nao_muda_a_contagem(foto):

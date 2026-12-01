@@ -1,6 +1,7 @@
 """Regras de coerência sobre o modelo interno. Motor em `motor.py`; regras em `catalogo/`."""
 from tiss_auditoria.regras.motor import (
     Achado,
+    ConsultorVigencia,
     Ocorrencia,
     Registro,
     Regra,
@@ -18,6 +19,7 @@ def registro_padrao() -> Registro:
 
 __all__ = [
     "Achado",
+    "ConsultorVigencia",
     "Ocorrencia",
     "Registro",
     "Regra",

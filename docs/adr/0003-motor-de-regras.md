@@ -69,3 +69,4 @@ Na guia de consulta, nenhum campo condicionado se decide sem dado externo. Por i
 - Na consulta, quantidade, unitário, fator, data e horas de execução do item são `None`. As regras pulam o item nesse caso, sem falso positivo.
 - A ordem dos achados segue a ordem alfabética dos módulos e, dentro de cada regra, a ordem do documento.
 - `tests/regras/test_motor.py` exige, para cada regra, `tests/regras/test_<módulo>.py` com uma função `test_passa*` e uma `test_falha*`.
+- Adendo (H6): regras que dependem da vigência da TUSS recebem um consultor de vigência pelo motor (`usa_vigencia`, `Registro.avaliar(lote, vigencia)`). As regras desta tabela não mudaram. Ver ADR 0004.

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import openpyxl
 import pytest
+from conftest import vigencia_das_amostras
 
 from tiss_auditoria.regras import (
     Achado,
@@ -61,6 +62,10 @@ def test_catalogo_tem_as_regras_da_historia():
         "sadt-tipo-consulta-condicionado",
         "sadt-hora-urgencia-condicionado",
         "sadt-valor-procedimentos-condicionado",
+        "tuss-codigo-vigente",
+        "tuss-tabela-procedimento",
+        "tuss-tabela-propria",
+        "cbo-executante-desconhecido",
     }
 
 
@@ -131,7 +136,7 @@ def test_registra_regra_falsa_sem_editar_o_motor(lote_sadt):
     padrao = registro_padrao()
     estendido = padrao.com(_regra_falsa())
     assert len(padrao.regras) == len(REGRAS)  # registro original intacto
-    assert estendido.avaliar(lote_sadt) == (
+    assert estendido.avaliar(lote_sadt, vigencia_das_amostras(lote_sadt)) == (
         Achado(
             regra_id="regra-falsa",
             severidade=Severidade.AVISO,
@@ -177,7 +182,19 @@ def test_catalogo_e_o_pacote_descoberto():
     assert descobrir(catalogo).regras == REGRAS
 
 
-def test_amostras_validas_nao_geram_achado(lote_consulta, lote_sadt):
+def test_amostras_validas_nao_geram_achado(lote_consulta, lote_sadt, vigencia_tuss):
     padrao = registro_padrao()
-    assert padrao.avaliar(lote_consulta) == ()
-    assert padrao.avaliar(lote_sadt) == ()
+    assert padrao.avaliar(lote_consulta, vigencia_tuss) == ()
+    assert padrao.avaliar(lote_sadt, vigencia_tuss) == ()
+
+
+def test_regras_sem_vigencia_nao_recebem_consultor(lote_sadt):
+    """As regras da H5 continuam com `verificar(lote)`; só as de terminologia pedem o consultor."""
+    sem_vigencia = Registro().com(*(r for r in REGRAS if not r.usa_vigencia))
+    assert {r.id for r in REGRAS if r.usa_vigencia} == {"tuss-codigo-vigente"}
+    assert sem_vigencia.avaliar(lote_sadt) == ()
+
+
+def test_registro_sem_consultor_recusa_regra_de_vigencia(lote_sadt):
+    with pytest.raises(ValueError, match="tuss-codigo-vigente"):
+        registro_padrao().avaliar(lote_sadt)

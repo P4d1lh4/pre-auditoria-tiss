@@ -2,14 +2,20 @@
 
 Uma regra é um módulo do pacote `catalogo` que define `REGRA = Regra(...)`. O motor descobre os
 módulos sozinho, então adicionar uma regra não muda este arquivo.
+
+Regras de terminologia (H6) dependem da vigência da TUSS, dado externo ao lote. Elas declaram
+`usa_vigencia=True` e recebem um `ConsultorVigencia` como segundo argumento; o motor o repassa.
+As demais regras continuam recebendo só o lote. Decisão no ADR 0004.
 """
 import importlib
 import pkgutil
 import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from datetime import date
 from enum import StrEnum
 from types import ModuleType
+from typing import Protocol
 
 from pydantic import BaseModel, ConfigDict
 
@@ -51,7 +57,16 @@ class Achado(BaseModel):
     codigo_glosa: str | None
 
 
+class ConsultorVigencia(Protocol):
+    """Responde se um código TUSS está vigente numa data. Implementação real: `tuss.VigenciaTUSS`."""
+
+    def vigente_em(self, tabela: str, codigo: str, data: date) -> str | None:
+        """Termo vigente do código na tabela e na data (fim inclusivo), ou None."""
+        ...
+
+
 type Verificacao = Callable[[Lote], Iterable[Ocorrencia]]
+type VerificacaoComVigencia = Callable[[Lote, ConsultorVigencia], Iterable[Ocorrencia]]
 
 
 @dataclass(frozen=True)
@@ -60,7 +75,8 @@ class Regra:
 
     `campo` descreve os elementos XML que a regra confere; `fonte` cita o documento público
     (com página, quando é o manual); `codigo_glosa` é um código da tabela TUSS 38 cuja descrição
-    corresponde à regra, ou None quando nenhum corresponde.
+    corresponde à regra, ou None quando nenhum corresponde. Com `usa_vigencia=True`, `verificar`
+    recebe também o consultor de vigência da TUSS.
     """
 
     id: str
@@ -70,9 +86,21 @@ class Regra:
     correcao: str
     fonte: str
     codigo_glosa: str | None
-    verificar: Verificacao
+    verificar: Verificacao | VerificacaoComVigencia
+    usa_vigencia: bool = False
 
-    def avaliar(self, lote: Lote) -> tuple[Achado, ...]:
+    def _ocorrencias(
+        self, lote: Lote, vigencia: ConsultorVigencia | None
+    ) -> Iterable[Ocorrencia]:
+        if not self.usa_vigencia:
+            return self.verificar(lote)
+        if vigencia is None:
+            raise ValueError(f"A regra {self.id} precisa de um consultor de vigência da TUSS")
+        return self.verificar(lote, vigencia)
+
+    def avaliar(
+        self, lote: Lote, vigencia: ConsultorVigencia | None = None
+    ) -> tuple[Achado, ...]:
         return tuple(
             Achado(
                 regra_id=self.id,
@@ -83,7 +111,7 @@ class Regra:
                 fonte=self.fonte,
                 codigo_glosa=self.codigo_glosa,
             )
-            for o in self.verificar(lote)
+            for o in self._ocorrencias(lote, vigencia)
         )
 
 
@@ -103,8 +131,13 @@ class Registro:
             raise ValueError(f"Id de regra fora do padrão {PADRAO_ID.pattern}: {invalidos}")
         return Registro((*self.regras, *novas))
 
-    def avaliar(self, lote: Lote) -> tuple[Achado, ...]:
-        return tuple(achado for regra in self.regras for achado in regra.avaliar(lote))
+    def avaliar(
+        self, lote: Lote, vigencia: ConsultorVigencia | None = None
+    ) -> tuple[Achado, ...]:
+        """Avalia todas as regras. Sem `vigencia`, falha se alguma regra precisar dela."""
+        return tuple(
+            achado for regra in self.regras for achado in regra.avaliar(lote, vigencia)
+        )
 
 
 def descobrir(pacote: ModuleType) -> Registro:

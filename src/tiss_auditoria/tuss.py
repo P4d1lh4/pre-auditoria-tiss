@@ -3,6 +3,7 @@
 Chave: (tabela, código, início de vigência). Decisões no ADR 0002.
 """
 from collections.abc import Iterator
+from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
 
@@ -176,3 +177,16 @@ def vigente_em(
     """Termo vigente do código na data (fim de vigência inclusivo), ou None."""
     linhas = con.execute(CONSULTA, [tabela, codigo, data, data]).fetchall()
     return linhas[0][0] if linhas else None
+
+
+@dataclass(frozen=True)
+class VigenciaTUSS:
+    """Consultor de vigência das regras (`regras.ConsultorVigencia`) sobre uma conexão já carregada.
+
+    Uso: `con = duckdb.connect(); carregar(con); registro.avaliar(lote, VigenciaTUSS(con))`.
+    """
+
+    con: duckdb.DuckDBPyConnection
+
+    def vigente_em(self, tabela: str, codigo: str, data: date) -> str | None:
+        return vigente_em(self.con, tabela, codigo, data)

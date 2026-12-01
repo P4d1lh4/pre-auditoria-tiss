@@ -3,6 +3,7 @@ from collections.abc import Iterator
 from decimal import Decimal
 
 from tiss_auditoria.modelo import GuiaConsulta, GuiaSPSADT, Lote
+from tiss_auditoria.versao import COMPETENCIA_TUSS
 
 MANUAL = (
     "Padrão TISS, Componente de Conteúdo e Estrutura, novembro/2025 "
@@ -19,6 +20,12 @@ def manual(*paginas: int) -> str:
     """Cita o manual pela página do PDF (o manual não imprime número de página)."""
     rotulo = "p." if len(paginas) == 1 else "pp."
     return f"{MANUAL}, {rotulo} {', '.join(map(str, paginas))} do PDF"
+
+
+def tuss(*tabelas: str) -> str:
+    """Cita tabelas da TUSS na competência usada pelo projeto (planilhas em fontes-ans/)."""
+    rotulo = "tabela" if len(tabelas) == 1 else "tabelas"
+    return f"TUSS {COMPETENCIA_TUSS}, {rotulo} {', '.join(tabelas)}"
 
 
 def guias(lote: Lote) -> Iterator[GuiaConsulta | GuiaSPSADT]:
