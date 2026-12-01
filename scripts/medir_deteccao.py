@@ -10,7 +10,7 @@ Duas taxas:
   Avisos em guias limpas não são falso positivo; são contados à parte.
 
 O pipeline roda em processo e a TUSS é carregada uma vez. Saída 1 se algum erro injetado não for
-achado pela regra esperada; 0 caso contrário (falso positivo é informado, não muda a saída).
+achado pela regra esperada ou se alguma guia limpa tiver falso positivo; 0 caso contrário.
 
 Uso: .venv/Scripts/python scripts/medir_deteccao.py [--saida saida/lotes-sinteticos]
      [--semente 2026] [--lotes 5] [--guias 40] [--taxa-erro 0.3]
@@ -130,13 +130,17 @@ def _carregar_vigencia() -> tuss.VigenciaTUSS:
     return tuss.VigenciaTUSS(con)
 
 
+def codigo_saida(medicao: Medicao) -> int:
+    return 1 if medicao.nao_detectados or medicao.falsos_positivos else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = gerar_lotes.argumentos().parse_args(argv)
     manifesto = gerar_lotes.gerar(args.saida, args.semente, args.lotes, args.guias, args.taxa_erro)
     vigencia = _carregar_vigencia()
     medicao = medir(args.saida, manifesto, lambda: vigencia)
     imprimir(medicao)
-    return 1 if medicao.nao_detectados else 0
+    return codigo_saida(medicao)
 
 
 if __name__ == "__main__":

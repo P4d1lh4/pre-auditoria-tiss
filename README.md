@@ -130,7 +130,7 @@ Comando: `.venv/Scripts/python scripts/medir_deteccao.py` (parâmetros padrão: 
 | Taxa de detecção dos erros injetados | 124/124 = 100,0% |
 | Taxa de falso positivo nas guias limpas | 0/280 = 0,0% |
 
-O script também imprime o resultado por regra. Um erro conta como detectado quando o relatório traz um achado da regra esperada na guia do erro. Falso positivo é guia limpa com achado de severidade erro.
+O script também imprime o resultado por regra. Um erro conta como detectado quando o relatório traz um achado da regra esperada na guia do erro. Falso positivo é guia limpa com achado de severidade erro. O script sai com código 1 se algum erro injetado não for achado ou se houver qualquer falso positivo, e o CI usa esse código.
 
 **Dado sintético mede a implementação, não o mundo real.** O gerador injeta os erros que as regras foram feitas para achar. As taxas mostram que cada regra acha o erro dela e não acusa guia limpa. Elas não dizem quanta glosa o projeto evitaria em lotes reais.
 

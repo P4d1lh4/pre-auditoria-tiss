@@ -1,5 +1,7 @@
 """H8: gerador de lotes sintéticos com erros injetados e medição da detecção."""
 import json
+from collections import Counter
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -108,6 +110,30 @@ def test_erro_nao_achado_pela_regra_esperada_sai_com_codigo_1(monkeypatch, capsy
     assert medir_deteccao.main(argv) == 1
     saida = capsys.readouterr().out
     assert "NÃO DETECTADO" in saida and "tuss-codigo-vigente" in saida
+
+
+class VigenciaNadaVigente:
+    """Diz que nenhum código está vigente: as guias limpas passam a ter achado de erro."""
+
+    def vigente_em(self, tabela: str, codigo: str, data: date) -> str | None:
+        return None
+
+
+def test_falso_positivo_em_guia_limpa_sai_com_codigo_1(monkeypatch, capsys, tmp_path):
+    monkeypatch.setattr(medir_deteccao, "_carregar_vigencia", VigenciaNadaVigente)
+    argv = ["--saida", str(tmp_path), "--semente", "7", "--lotes", "1", "--guias", "16"]
+    assert medir_deteccao.main(argv) == 1
+    assert "FALSO POSITIVO" in capsys.readouterr().out
+
+
+def test_codigo_de_saida_por_motivo():
+    base = medir_deteccao.Medicao(
+        lotes=1, guias_limpas=1, falsos_positivos=(), avisos_em_limpas=0,
+        injetados=Counter(), achados=Counter(), nao_detectados=(),
+    )
+    assert medir_deteccao.codigo_saida(base) == 0
+    assert medir_deteccao.codigo_saida(replace(base, falsos_positivos=("g1",))) == 1
+    assert medir_deteccao.codigo_saida(replace(base, nao_detectados=("g2",))) == 1
 
 
 def test_main_imprime_as_duas_taxas_e_sai_com_0(monkeypatch, capsys, tmp_path, vigencia_tuss):
